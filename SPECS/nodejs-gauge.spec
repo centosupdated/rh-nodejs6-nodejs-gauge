@@ -10,7 +10,7 @@
 
 Name:		%{?scl_prefix}nodejs-gauge
 Version:    2.6.0
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:	A terminal based horizontal guage
 Url:		https://github.com/iarna/gauge
 Source0:	https://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
@@ -21,7 +21,7 @@ BuildArch:	noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 BuildRequires:  %{?scl_prefix}runtime
@@ -63,6 +63,9 @@ cp -pr package.json *.js \
 %doc README.md LICENSE
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.6.0-2
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Tue Sep 20 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.6.0-1
 - Updated with script
 
